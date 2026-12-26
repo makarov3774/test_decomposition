@@ -1,0 +1,417 @@
+/* Projects dashboard and members modal */
+
+.projects-page {
+  gap: 20px;
+}
+
+.projects-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  animation: fade-in var(--transition-fast);
+}
+
+.projects-notice-success {
+  background: var(--color-success-soft);
+  border-color: color-mix(in srgb, var(--color-success) 35%, transparent);
+  color: var(--color-success);
+}
+
+.projects-notice-error {
+  background: var(--color-danger-soft);
+  border-color: color-mix(in srgb, var(--color-danger) 35%, transparent);
+  color: var(--color-danger);
+}
+
+.projects-notice-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.75;
+}
+
+.projects-notice-close:hover {
+  opacity: 1;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-stripe {
+  height: 6px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+
+.project-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.project-color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.project-card-title {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.project-card-title a {
+  color: var(--color-text);
+}
+
+.project-card-title a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.project-role-badge {
+  flex-shrink: 0;
+}
+
+.project-role-owner {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.project-role-member {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.project-card-description {
+  color: var(--color-text-secondary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.project-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-card-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.project-card-owner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.project-delete-btn {
+  color: var(--color-danger);
+}
+
+.project-delete-btn:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.projects-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.projects-loading > .spinner-wrap {
+  align-self: center;
+}
+
+.project-card-skeleton {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 190px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-hover) 50%,
+    var(--color-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+.skeleton-line-sm {
+  width: 40%;
+  height: 16px;
+}
+
+.skeleton-line-md {
+  width: 70%;
+}
+
+.skeleton-line-lg {
+  width: 100%;
+  height: 34px;
+  margin-top: auto;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.projects-error {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.projects-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  flex-shrink: 0;
+}
+
+/* ---------- Color palette ---------- */
+
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.color-swatch:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.color-swatch.selected {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px var(--color-bg-elevated), 0 0 0 5px var(--color-accent);
+}
+
+/* ---------- Members modal ---------- */
+
+.members-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.members-project-name {
+  margin-top: -6px;
+}
+
+.members-invite {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.members-invite-btn {
+  height: 38px;
+}
+
+.members-loading {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.members-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.members-empty {
+  padding: 12px 0;
+}
+
+.members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.members-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  flex-wrap: wrap;
+}
+
+.members-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+}
+
+.members-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.members-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.members-role-select {
+  width: auto;
+  min-width: 120px;
+  padding: 6px 30px 6px 10px;
+  font-size: 13px;
+}
+
+.members-remove-btn {
+  color: var(--color-danger);
+}
+
+.members-remove-btn:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.members-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+}
+
+.members-footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-card-body {
+    padding: 16px;
+  }
+
+  .project-card-owner-actions {
+    margin-left: 0;
+  }
+
+  .members-invite {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .members-invite-btn {
+    width: 100%;
+  }
+
+  .members-role-select {
+    flex: 1;
+  }
+}

@@ -4,3 +4,10 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+.venv/
+venv/
+node_modules/
+dist/
+.env
+.env.local
+*.tsbuildinfo
